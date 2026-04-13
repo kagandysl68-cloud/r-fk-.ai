@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rıfkı AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        #chat {
+            width: 90%;
+            max-width: 500px;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        #messages {
+            background: #222;
+            height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .bot { color: lightgreen; }
+        .user { color: skyblue; }
+    </style>
+</head>
+<body>
+
+<h1>🤖 Rıfkı AI</h1>
+
+<div id="chat">
+    <div id="messages"></div>
+    <br>
+    <input id="input" placeholder="Mesaj yaz...">
+    <button onclick="send()">Gönder</button>
+</div>
+
+<script>
+function botCevap(mesaj) {
+    mesaj = mesaj.toLowerCase();
+
+    if (mesaj.includes("merhaba") || mesaj.includes("selam")) {
+        return "Selam 👋";
+    }
+
+    if (mesaj.includes("napıyon") || mesaj.includes("ne yapıyorsun")) {
+        return "Seninle konuşuyorum 🤖";
+    }
+
+    if (mesaj.includes("nasılsın")) {
+        return "İyiyim 😎 sen?";
+    }
+
+    if (mesaj.includes("yardım")) {
+        return "Sana yardım edebilirim 👍";
+    }
+
+    return "Bunu anlamadım 😅";
+}
+
+function send() {
+    let input = document.getElementById("input");
+    let msg = input.value;
+    if (!msg) return;
+
+    let messages = document.getElementById("messages");
+
+    messages.innerHTML += "<p class='user'>Sen: " + msg + "</p>";
+
+    let cevap = botCevap(msg);
+
+    messages.innerHTML += "<p class='bot'>Rıfkı: " + cevap + "</p>";
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
